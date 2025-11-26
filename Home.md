@@ -24,6 +24,12 @@ Lors d'un ping [www.google.com](http://www.google.com/), il n'y avait aucun cont
 
 De plus lors d'un dig google.com,cela générait une erreur, la recursion étant indisponible (;; WARNING: recursion requested but not available).
 
+Outils : 
+
+- Wireshark,
+- named -g,
+- ping,
+
 ## 3. Identification et description du problème 
 
 L'erreur se trouvait dans le fichier /etc/bind/named.conf du resolveur ou une adresse ip était fausse. En effet, le réseau était identifié via l'ip 192.168.1.0 qui est fausse puisque l'adresse du réseau est 192.168.0.0.
