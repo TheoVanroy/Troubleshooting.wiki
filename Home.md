@@ -37,6 +37,6 @@ L’erreur provenait du fichier de configuration **/etc/bind/named.conf** utilis
 
 ## 4. Proposition de solution 
 
-Régler ce problème nécéssite de modifier la première adresse de l'option allow-recursion dans le fichier /etc/bind/named.conf dans le resolveur. Il suffisait de changer l'ip 192.168.1.0 par 192.168.0.0. 
+Pour corriger ce problème, il faut d’intervenir directement dans le fichier de configuration /etc/bind/named.conf, utilisé par le résolveur DNS. Plus précisément, il faut modifier la première adresse indiquée dans l’option allow-recursion, car celle-ci contenait une IP incorrecte. Il suffit de remplacer l’adresse 192.168.1.0, qui avait été renseignée par erreur, par l’adresse correcte 192.168.0.0, correspondant réellement au réseau utilisé.
 
-Ensuite, il faut sauvegarder le fichier (ctrl + o) et kill named.conf afin de le relancer juste apres(named)
+Une fois la modification effectuée, il est indispensable d’enregistrer les changements dans le fichier, par exemple en utilisant le raccourci Ctrl + O si l’on édite avec nano. Après la sauvegarde, il faut terminer le processus associé à named.conf afin de redémarrer immédiatement le service named, ce qui permet au résolveur DNS de prendre en compte la nouvelle configuration et de fonctionner correctement.
