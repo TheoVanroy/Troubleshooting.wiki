@@ -10,14 +10,10 @@ Note : Si vous utilisez une IAG pour autre chose que la correction orthographiqu
 
 ## 1. Bug Report
 
-Un bug report permet à l'utilisateur de documenter un problème afin que ceux qui s'occuperont de le résoudre disposent de suffisamment d'informations pour pouvoir reproduire le bug dans leur propre environnement de test.  
+Le problème rencontré par le client dans la première situation est l’impossibilité de ping google (ping [www.google.com](http://www.google.com/) =>Temporary failure in name resolution)
 
+<img width="1078" height="69" alt="image" src="https://github.com/user-attachments/assets/b9fcba06-9a9b-49d8-bff0-86404175d4ae" />
 
-Il doit donc contenir les informations suivantes : 
-
-- Description du système sur lequel le bug s'est produit (quel OS dans quelle version, quel logiciel dans quelle version, etc.). 
-- Les circonstances dans lesquelles le bug s'est produit (quelles étapes pour arriver au bug?  Quels inputs?)
-- Le bug observé : description du résultat obtenu par rapport au résultat normalement attendu.  
  
 ## 2. Collecte des symptômes
 
@@ -31,22 +27,6 @@ Dans ce rapport, pour chaque outil utilisé :
 - Donnez l'_output obtenu_ (screenshot ou output textuel selon les circonstances)
 - Indiquez ce que vous déduisez de cet output (comparaison output attendu/output obtenu + analyse) 
 
-### Liste des outils :
-
-Dans le cadre de ce cours, vous devez autant que possible utiliser systématiquement :
-- Wireshark,
-- netstat,
-- les logs du/des services concernés 
-
-Selon les cas, vous pourriez aussi utiliser : 
-- ping, 
-- traceroute, 
-- ip a, 
-- dig/nslookup, 
-- affichage de fichiers systèmes, 
-- nmap, ... 
-
-Note : Au stade actuel, vous **ne devez toujours pas** aller **examiner les fichiers de configuration**. Ce sont vos déductions qui vous indiqueront où regarder dans les configs.  
 
 ## 3. Identification et description du problème 
 
