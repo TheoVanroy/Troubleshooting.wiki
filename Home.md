@@ -1,7 +1,7 @@
 
 # <TroubleShooting>
 
-- Auteur(s) :  Theo Vanroy
+- Auteur(s) :  Théo Vanroy
 - Date : 26-11-2025
 - Usage des IAGs : 
 
