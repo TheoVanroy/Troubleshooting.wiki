@@ -42,5 +42,7 @@ Pour corriger ce problème, il faut d’intervenir directement dans le fichier d
 
 <img width="1042" height="737" alt="image" src="https://github.com/user-attachments/assets/f84a44ac-31c2-41b3-a4a6-9f0b652b0e2c" />
 
+<img width="786" height="366" alt="image" src="https://github.com/user-attachments/assets/b7e0b3cc-46ba-4df1-a32b-a05c37c3b74a" />
+
 
 Une fois la modification effectuée, il est indispensable d’enregistrer les changements dans le fichier, par exemple en utilisant le raccourci Ctrl + O si l’on édite avec nano. Après la sauvegarde, il faut terminer le processus associé à named.conf afin de redémarrer immédiatement le service named, ce qui permet au résolveur DNS de prendre en compte la nouvelle configuration et de fonctionner correctement.
