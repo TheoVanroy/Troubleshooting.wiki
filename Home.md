@@ -24,7 +24,7 @@ Lors d'un ping [www.google.com](http://www.google.com/), il n'y avait aucun cont
 
 De plus lors d'un dig google.com,cela générait une erreur, la recursion étant indisponible (;; WARNING: recursion requested but not available).
 
-Outils : 
+Outils principaux: 
 
 - Wireshark,
 - named -g,
@@ -32,8 +32,13 @@ Outils :
 
 ## 3. Identification et description du problème 
 
-L'erreur se trouvait dans le fichier /etc/bind/named.conf du resolveur ou une adresse ip était fausse. En effet, le réseau était identifié via l'ip 192.168.1.0 qui est fausse puisque l'adresse du réseau est 192.168.0.0.
+Voici une version plus longue et détaillée de ta phrase :
+
+L’erreur provenait du fichier de configuration **/etc/bind/named.conf** utilisé par le résolveur DNS. En l’examinant attentivement, on s’est rendu compte qu’une adresse IP renseignée à l’intérieur du fichier était incorrecte. Le réseau avait été défini avec l’adresse **192.168.1.0**, ce qui ne correspondait pas à la réalité de l’infrastructure. En effet, l’adresse correcte du réseau local est **192.168.0.0**, et cette incohérence entraînait un dysfonctionnement du service DNS. Une fois l’adresse corrigée, la configuration du résolveur a pu fonctionner normalement.
+
 
 ## 4. Proposition de solution 
 
-Régler ce problème nécéssite de modifier la première adresse de l'option allow-recursion dans le fichier /etc/bind/named.conf dans le resolveur. il suffisait de changer l'ip 192.168.1.0 par 192.168.0.0. Ensuite, il faut sauvegarder le fichier (ctrl + o) et kill named.conf afin de le relancer juste apres(named)
+Régler ce problème nécéssite de modifier la première adresse de l'option allow-recursion dans le fichier /etc/bind/named.conf dans le resolveur. Il suffisait de changer l'ip 192.168.1.0 par 192.168.0.0. 
+
+Ensuite, il faut sauvegarder le fichier (ctrl + o) et kill named.conf afin de le relancer juste apres(named)
