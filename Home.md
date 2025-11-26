@@ -32,8 +32,6 @@ Outils principaux:
 
 ## 3. Identification et description du problème 
 
-Voici une version plus longue et détaillée de ta phrase :
-
 L’erreur provenait du fichier de configuration **/etc/bind/named.conf** utilisé par le résolveur DNS. En l’examinant attentivement, on s’est rendu compte qu’une adresse IP renseignée à l’intérieur du fichier était incorrecte. Le réseau avait été défini avec l’adresse **192.168.1.0**, ce qui ne correspondait pas à la réalité de l’infrastructure. En effet, l’adresse correcte du réseau local est **192.168.0.0**, et cette incohérence entraînait un dysfonctionnement du service DNS. Une fois l’adresse corrigée, la configuration du résolveur a pu fonctionner normalement.
 
 
