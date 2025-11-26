@@ -17,12 +17,13 @@ Le problème rencontré par le client dans la première situation est l’imposs
  
 ## 2. Collecte des symptômes
 
-Lors d'un ping [www.google.com](http://www.google.com/), il n'y avait aucun contact avec l'extérieur du réseau comme on pouvait le voir avec une capture wireshark. 
+Lorsqu’on effectuait un ping vers [www.google.com](http://www.google.com/)
+, aucune communication ne sortait réellement du réseau local. On pouvait clairement s’en rendre compte grâce à une capture réalisée avec Wireshark, qui montrait qu’aucun paquet n’était émis vers l’extérieur et qu’aucune réponse ne revenait non plus. Cela indiquait que la machine n’arrivait pas à atteindre Internet à cause d’un problème de configuration en amont.
 
 <img width="1031" height="342" alt="image" src="https://github.com/user-attachments/assets/24ce4103-4cf0-4330-ac01-0a291df73f80" />
 
 
-De plus lors d'un dig google.com,cela générait une erreur, la recursion étant indisponible (;; WARNING: recursion requested but not available).
+De plus, lorsque l’on exécutait la commande dig google.com, une erreur apparaissait systématiquement. Le message indiquait que la récursion n’était pas disponible — “;; WARNING: recursion requested but not available” — ce qui confirmait que le résolveur n’était pas en mesure d’interroger d’autres serveurs DNS pour obtenir la réponse.
 
 Outils principaux: 
 
@@ -38,5 +39,8 @@ L’erreur provenait du fichier de configuration **/etc/bind/named.conf** utilis
 ## 4. Proposition de solution 
 
 Pour corriger ce problème, il faut d’intervenir directement dans le fichier de configuration /etc/bind/named.conf, utilisé par le résolveur DNS. Plus précisément, il faut modifier la première adresse indiquée dans l’option allow-recursion, car celle-ci contenait une IP incorrecte. Il suffit de remplacer l’adresse 192.168.1.0, qui avait été renseignée par erreur, par l’adresse correcte 192.168.0.0, correspondant réellement au réseau utilisé.
+
+<img width="1042" height="737" alt="image" src="https://github.com/user-attachments/assets/f84a44ac-31c2-41b3-a4a6-9f0b652b0e2c" />
+
 
 Une fois la modification effectuée, il est indispensable d’enregistrer les changements dans le fichier, par exemple en utilisant le raccourci Ctrl + O si l’on édite avec nano. Après la sauvegarde, il faut terminer le processus associé à named.conf afin de redémarrer immédiatement le service named, ce qui permet au résolveur DNS de prendre en compte la nouvelle configuration et de fonctionner correctement.
