@@ -17,37 +17,17 @@ Le problème rencontré par le client dans la première situation est l’imposs
  
 ## 2. Collecte des symptômes
 
-Après la description du bug vient la phase d'enquête.  Vous devez récolter un maximum d'indices pour faire la lumière sur le problème rencontré.  Pour cela, à vous d'utiliser les bons outils ! 
+Lors d'un ping [www.google.com](http://www.google.com/), il n'y avait aucun contact avec l'extérieur du réseau comme on pouvait le voir avec une capture wireshark. 
 
-Dans ce rapport, pour chaque outil utilisé : 
+<img width="1031" height="342" alt="image" src="https://github.com/user-attachments/assets/24ce4103-4cf0-4330-ac01-0a291df73f80" />
 
-- Nommez-le
-- Indiquez sur quelle machine (ou lien) vous l'utilisez, et avec quels paramètres 
-- Indiquez quel serait le résultat que vous obtiendriez en situation normale (= _output attendu_)
-- Donnez l'_output obtenu_ (screenshot ou output textuel selon les circonstances)
-- Indiquez ce que vous déduisez de cet output (comparaison output attendu/output obtenu + analyse) 
 
+De plus lors d'un dig google.com,cela générait une erreur, la recursion étant indisponible (;; WARNING: recursion requested but not available).
 
 ## 3. Identification et description du problème 
 
-Sur base de vos indices, vous devriez à présent arriver à comprendre le problème.  
-
-1. Décrivez et expliquez, sur base d'une synthèse des indices récoltés et des conclusions que vous en avez tiré, une hypothèse expliquant le bug observé. Il doit y avoir un lien clair entre les indices et l'hypothèse.  
-
-
-Exemple fictif et non technique :  
-   * Mon "bug" est la disparition du chocolat de l'armoire à friandise alors qu'il y avait une tablette complète une heure plus tôt.   
-   * J'investigue et récolte un indice : mon fils a du chocolat sur le visage
-   * Hypothèse : mon fils a mangé le chocolat.  
-Ici, le lien entre l'indice observé et l'hypothèse est assez évident. 
-
-
-2. Votre hypothèse devrait vous indiquer une erreur probable dans les configurations.  Allez à présent vérifier dans les fichiers de configuration si elle est correcte.  
+L'erreur se trouvait dans le fichier /etc/bind/named.conf du resolveur ou une adresse ip était fausse. En effet, le réseau était identifié via l'ip 192.168.1.0 qui est fausse puisque l'adresse du réseau est 192.168.0.0.
 
 ## 4. Proposition de solution 
-Une fois le problème identifié, il faut le corriger.  
 
-- Expliquez les changements effectués pour rétablir l'état attendu du système. 
-- Validez votre résolution :
-  * donnez les commandes à utiliser pour prouver que le bug est résolu. 
-  * montrer une preuve (screenshot) que c'est bien le cas
+Régler ce problème nécéssite de modifier la première adresse de l'option allow-recursion dans le fichier /etc/bind/named.conf dans le resolveur. il suffisait de changer l'ip 192.168.1.0 par 192.168.0.0. Ensuite, il faut sauvegarder le fichier (ctrl + o) et kill named.conf afin de le relancer juste apres(named)
