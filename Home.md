@@ -46,3 +46,5 @@ Pour corriger ce problème, il faut d’intervenir directement dans le fichier d
 
 
 Une fois la modification effectuée, il est indispensable d’enregistrer les changements dans le fichier, par exemple en utilisant le raccourci Ctrl + O si l’on édite avec nano. Après la sauvegarde, il faut terminer le processus associé à named.conf afin de redémarrer immédiatement le service named, ce qui permet au résolveur DNS de prendre en compte la nouvelle configuration et de fonctionner correctement.
+
+<img width="957" height="617" alt="image" src="https://github.com/user-attachments/assets/44f606ee-8d4e-4c7e-96cc-7ff2e2ac13a8" />
